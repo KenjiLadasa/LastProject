@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="700" prefWidth="1200"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.main.taskflow.NotesController">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" spacing="20" style="-fx-background-color: #F4F4F4;">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <!-- Avatar + Name -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Circle radius="22" style="-fx-fill: #cccccc;" />
+                <VBox spacing="2">
+                    <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="LDCU KO" />
+                    <Label style="-fx-font-size: 11px; -fx-text-fill: gray;" text="Student" />
+                </VBox>
+            </HBox>
+
+            <!-- Sidebar Menu -->
+            <VBox spacing="6" prefWidth="210">
+                <Button fx:id="btnHome" text="Home" prefWidth="160" onAction="#goHome"/>
+                <Button fx:id="btnNotes" text="Notes" prefWidth="160"/>
+                <Button fx:id="btnTodos" text="To-dos" prefWidth="160" onAction="#goTodos"/>
+                <Button fx:id="btnSetting" text="Setting" prefWidth="160"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="15">
+            <Label text="All Notes" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <GridPane fx:id="notesGrid" hgap="15" vgap="15">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <columnConstraints>
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                </columnConstraints>
+
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+        </VBox>
+    </center>
+
+</BorderPane>
